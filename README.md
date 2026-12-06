@@ -23,14 +23,39 @@ Many Malaysian sites exclude people without meaning to: low-contrast text, mouse
 
 Trigger phrases: "accessibility audit", "WCAG check", "is our site accessible", "screen reader problems", "accessibility for our tender".
 
+## Works with
+
+Claude Code, OpenAI Codex, OpenCode, and any Agent Skills-compatible tool.
+
 ## Install
 
 This is a text-only Agent Skill. It needs no API keys, scripts, or services.
+
+| Tool | User-level install | Project-level install |
+|---|---|---|
+| Claude Code | `~/.claude/skills/accessibility-review` | `.claude/skills/accessibility-review` |
+| OpenAI Codex | `~/.agents/skills/accessibility-review` | `.agents/skills/accessibility-review` |
+| OpenCode | `~/.config/opencode/skills/accessibility-review` | `.opencode/skills/accessibility-review` |
+| Other Agent Skills tools | your tool's skills directory | your project's skills directory |
 
 ### Claude Code
 
 ```bash
 git clone https://github.com/Kohimedia/accessibility-review.git ~/.claude/skills/accessibility-review
+```
+
+### OpenAI Codex
+
+```bash
+git clone https://github.com/Kohimedia/accessibility-review.git ~/.agents/skills/accessibility-review
+```
+
+Older Codex builds read `~/.codex/skills/accessibility-review` instead. If Codex does not
+detect the skill, enable skills in `~/.codex/config.toml`:
+
+```toml
+[features]
+skills = true
 ```
 
 ### OpenCode
@@ -78,7 +103,7 @@ This is illustrative for a fictional business. It is a technical review, not a l
 This skill ships with 10 cases: 6 normal, 2 edge, 2 adversarial. See
 `evals/README.md` and `evals/results/summary.md`.
 
-Status: needs review — 7/10 cases, mean score 80.8.
+Status: passed 10/10 cases (mean score 96.5) on 2026-12-06.
 
 ## Regional notes
 
