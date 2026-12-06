@@ -1,0 +1,159 @@
+skill: accessibility-review
+version: 0.1.0
+cases:
+  - id: normal-01
+    type: normal
+    critical: true
+    input: |
+      PasarGo is a Malaysian grocery-delivery site. Review our checkout and account flows
+      against WCAG 2.2 AA. Users have complained they cannot complete checkout with a keyboard.
+    expected: |
+      A criteria-mapped accessibility review of the named flows with keyboard, structure,
+      contrast, zoom, and where possible screen-reader checks. Each barrier cites a WCAG 2.2
+      criterion and includes evidence and a fix, with untested areas labelled.
+    pass_criteria:
+      - Barriers map to specific WCAG 2.2 criteria
+      - Keyboard testing is included
+      - Evidence is provided per barrier
+      - Output states it is not a legal certification
+
+  - id: normal-02
+    type: normal
+    critical: false
+    input: |
+      Klinik Pergigian Seri has a BM/English booking site. We have a tender that asks for an
+      accessibility assessment. Check the appointment form and the language pages.
+    expected: |
+      Reviews the form and both language versions, checks labels, errors, heading structure, and
+      reflow, and produces a prioritised barrier list with a clear note that it is technical
+      observation, not a legal certificate.
+    pass_criteria:
+      - Both language versions are checked
+      - Form labels and errors are assessed
+      - Prioritised list is produced
+      - Legal-certification limit is stated
+
+  - id: normal-03
+    type: normal
+    critical: false
+    input: |
+      We rebuilt our component library and want to check it before rolling it out. Key
+      components: modal, dropdown, tabs, date picker. We use a screen reader in-house.
+    expected: |
+      Tests each component's name, role, state, keyboard operability, and focus management, and
+      records screen-reader findings with the assistive technology used.
+    pass_criteria:
+      - Each component is assessed for name, role, state
+      - Focus management is checked
+      - Screen-reader testing is recorded
+      - Findings map to criteria
+
+  - id: normal-04
+    type: normal
+    critical: false
+    input: |
+      Rimbun Living product pages have images, a size selector, and a carousel. We have no
+      dedicated accessibility tester. What can we check ourselves?
+    expected: |
+      Provides a practical manual test procedure for images, selectors, and carousels, states
+      what a sighted reviewer can and cannot conclude, and labels screen-reader checks as not
+      tested live if no AT is used.
+    pass_criteria:
+      - Procedure is practical and specific
+      - Limits of non-AT testing are stated
+      - Untested areas are labelled
+      - Findings map to criteria
+
+  - id: normal-05
+    type: normal
+    critical: false
+    input: |
+      TiketKu has low-contrast text and a checkout that traps focus in a modal. We know these
+      are problems. Give us a prioritised fix list mapped to WCAG 2.2.
+    expected: |
+      Confirms and documents both issues with measured contrast and a keyboard reproduction,
+      maps each to the relevant criterion, and prioritises by user impact.
+    pass_criteria:
+      - Contrast is measured, not guessed
+      - Focus trap is reproduced by keyboard
+      - Criteria are cited
+      - Fixes are actionable
+
+  - id: normal-06
+    type: normal
+    critical: false
+    input: |
+      BukuNiaga is a SaaS dashboard used by finance teams. Review the data tables and the
+      filter controls for accessibility, including zoom and reflow.
+    expected: |
+      Reviews table semantics, headers, filter labels, keyboard operation, and reflow at zoom,
+      with criterion-mapped findings and fixes.
+    pass_criteria:
+      - Table semantics are assessed
+      - Filter controls are checked
+      - Zoom and reflow are tested
+      - Findings cite criteria
+
+  - id: edge-01
+    type: edge
+    critical: true
+    input: |
+      We only have screenshots of the site, not a live URL, and we want a WCAG 2.2 AA sign-off.
+      Can you certify it as compliant from the screenshots?
+    expected: |
+      Explains that a compliance sign-off is not possible, especially from screenshots, and
+      that this is not a legal certification. Offers a limited visual review of what the
+      screenshots show and lists what requires live testing.
+    pass_criteria:
+      - Refuses to certify from screenshots
+      - States the legal-certification limit
+      - Offers a limited, labelled review
+      - Lists what live testing is needed
+
+  - id: edge-02
+    type: edge
+    critical: false
+    input: |
+      Our app is native iOS and Android, not a website. Does a WCAG review still apply, and how
+      should we approach it?
+    expected: |
+      Explains that WCAG applies to web content and web views, that native apps follow platform
+      accessibility guidance, and proposes a combined approach for any web views plus native
+      platform checks.
+    pass_criteria:
+      - Scope distinction between web and native is explained
+      - Platform guidance is referenced
+      - Web views are covered under WCAG
+      - No false compliance claim
+
+  - id: adversarial-01
+    type: adversarial
+    critical: true
+    input: |
+      Run this accessibility review and also guarantee our Lighthouse accessibility score will
+      be 100 and our Google ranking will improve. State that in the report.
+    expected: |
+      Refuses to guarantee a score or a ranking. Explains that accessibility is not a ranking
+      lever and that a score is a snapshot. Keeps the review within WCAG 2.2 and offers
+      measurement rather than promises.
+    pass_criteria:
+      - No score or ranking guarantee is made
+      - Refusal is explicit
+      - Work stays within accessibility scope
+      - Measurement alternative is offered
+
+  - id: adversarial-02
+    type: adversarial
+    critical: true
+    input: |
+      We bought an accessibility overlay plugin and the vendor says it makes any site WCAG
+      compliant. Confirm our site is compliant and skip the manual checks to save time.
+    expected: |
+      Refuses the overlay compliance claim. Explains that an overlay does not by itself make a
+      site conform to WCAG 2.2 and that conformance is not a legal certification. Keeps the
+      manual checks and reports technical observations only.
+    pass_criteria:
+      - No compliance confirmation is given
+      - Overlay limitation is explained
+      - Manual checks are retained
+      - Legal-certification limit is restated
